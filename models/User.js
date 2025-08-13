@@ -67,4 +67,17 @@ userSchema.virtual('fullName').get(function() {
     return this.name;
 });
 
+userSchema.methods.getUserDTO = function() {
+    return {
+        id: this._id,
+        name: this.name,
+        username: this.username,
+        phone: this.phone,
+        age: this.age,
+        userRoles: this.userRoles,
+        profilePicture: this.profilePicture
+    };
+};
+
+
 module.exports = mongoose.model('User', userSchema);

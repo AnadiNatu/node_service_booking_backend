@@ -11,7 +11,7 @@ const app = express();
 const authRoutes = require('./routes/authRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const clientRoutes = require('./routes/clientRoutes');
-const companyRoutes = require('./companyRoutes');
+const companyRoutes = require('./routes/companyRoutes');
 
 const {timeStamp, error} = require('console');
 const { default: mongoose } = require('mongoose');
@@ -86,8 +86,10 @@ app.use('*' , (req , res) => {
 const PORT = process.env.PORT || 5001;
 
 app.listen(PORT , () => {
-    console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📊 Environment: ${process.env.NODE_ENV}`);
   console.log(`🌐 CORS Origin: ${process.env.CLIENT_URL}`);
-})
+  console.log(`🔐 Authentication: JWT enabled`);
+  console.log(`👥 User Roles: ADMIN, CREATOR, PARTICIPANT`);
+});
 
